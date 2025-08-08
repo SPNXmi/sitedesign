@@ -1,0 +1,1206 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameHub - Ваш игровой портал</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #00f2c3;
+            --dark: #0f0c29;
+            --darker: #090618;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #ff7675;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(106, 17, 203, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(37, 117, 252, 0.15) 0%, transparent 20%);
+            z-index: -1;
+        }
+
+        /* Шапка сайта */
+        header {
+            background: rgba(15, 12, 41, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 242, 195, 0.2);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(0, 242, 195, 0.3);
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after {
+            width: 70%;
+        }
+
+        nav a.active {
+            background: rgba(0, 242, 195, 0.1);
+            color: var(--accent);
+        }
+
+        nav a.active::after {
+            width: 70%;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            background: rgba(255, 255, 255, 0.1);
+
+border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 0.7rem 1.5rem 0.7rem 3rem;
+            color: var(--light);
+            font-size: 1rem;
+            width: 250px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            width: 300px;
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(0, 242, 195, 0.2);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-login:hover {
+            background: rgba(0, 242, 195, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .btn-register {
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            color: var(--darker);
+        }
+
+        .btn-register:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 242, 195, 0.4);
+        }
+
+        /* Основной контент */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, rgba(15, 12, 41, 0.7), rgba(37, 117, 252, 0.3));
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 242, 195, 0.2);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle, transparent 20%, rgba(106, 17, 203, 0.1) 20%, transparent 21%),
+                radial-gradient(circle, transparent 20%, rgba(37, 117, 252, 0.1) 20%, transparent 21%),
+                radial-gradient(circle, transparent 20%, rgba(0, 242, 195, 0.1) 20%, transparent 21%);
+            background-size: 100px 100px;
+            background-position: 0 0, 30px 30px, 60px 60px;
+            animation: animateBackground 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes animateBackground {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 242, 195, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 242, 195, 0.1);
+
+border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .stat-info h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-info p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        .btn-explore {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+        }
+
+        .btn-explore:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(106, 17, 203, 0.6);
+        }
+
+        /* Секции */
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            border-radius: 2px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 0.7rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .tab.active {
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            color: var(--darker);
+        }
+
+        .tab:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Карточки */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: rgba(15, 12, 41, 0.7);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 242, 195, 0.3);
+            box-shadow: 0 15px 30px rgba(0, 242, 195, 0.2);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--success);
+            color: var(--darker);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-platforms {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .platform-tag {
+            background: rgba(0, 242, 195, 0.1);
+            color: var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+
+font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--light);
+            transition: color 0.3s ease;
+        }
+
+        .card:hover .card-title {
+            color: var(--accent);
+        }
+
+        .card-description {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .btn-card {
+            flex: 1;
+            text-align: center;
+            padding: 0.7rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-card-primary {
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            color: var(--darker);
+        }
+
+        .btn-card-primary:hover {
+            box-shadow: 0 0 15px rgba(0, 242, 195, 0.4);
+        }
+
+        .btn-card-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+        }
+
+        .btn-card-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Раздачи */
+        .giveaway-card {
+            position: relative;
+        }
+
+        .giveaway-timer {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: flex;
+            gap: 0.5rem;
+            font-weight: 700;
+            color: var(--warning);
+        }
+
+        /* Форум */
+        .forum-section {
+            background: rgba(15, 12, 41, 0.7);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .forum-topics {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+        }
+
+        .forum-topic {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .forum-topic:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+
+        .topic-icon {
+            min-width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .topic-content {
+            flex: 1;
+        }
+
+        .topic-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+
+        .topic-meta {
+            display: flex;
+            gap: 1.5rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .topic-stats {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Подвал */
+        footer {
+            background: rgba(9, 6, 24, 0.95);
+            padding: 3rem 2rem 2rem;
+            border-top: 1px solid rgba(0, 242, 195, 0.2);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-col h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+
+margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .footer-col ul li a i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1100px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .search-box input {
+                width: 200px;
+            }
+            
+            .search-box input:focus {
+                width: 250px;
+            }
+            
+            .hero {
+                padding: 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .tabs {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .search-box input {
+                width: 180px;
+            }
+            
+            .search-box input:focus {
+                width: 200px;
+            }
+            
+            .auth-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hero {
+                padding: 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+                <span>GAMEHUB</span>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Главная</a></li>
+                    <li><a href="#">Новости</a></li>
+                    <li><a href="#">Раздачи</a></li>
+                    <li><a href="#">Обзоры</a></li>
+                    <li><a href="#">Форум</a></li>
+                    <li><a href="#">Магазин</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Поиск игр, новостей...">
+                </div>
+
+<div class="auth-buttons">
+                    <button class="btn btn-login"><i class="fas fa-sign-in-alt"></i> Войти</button>
+                    <button class="btn btn-register"><i class="fas fa-user-plus"></i> Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <!-- Герой секция -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>ПОГРУЗИТЕСЬ В МИР ИГР</h1>
+                <p>Откройте для себя новые вселенные, получите бесплатные игры и присоединитесь к сообществу геймеров</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>24,567</h3>
+                            <p>Доступных игр</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>185,324</h3>
+                            <p>Активных игроков</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>128</h3>
+                            <p>Активных раздач</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#" class="btn-explore">
+                    <i class="fas fa-rocket"></i>
+                    НАЧАТЬ ИССЛЕДОВАНИЕ
+                </a>
+            </div>
+        </section>
+
+        <!-- Активные раздачи -->
+        <section>
+            <h2 class="section-title">АКТИВНЫЕ РАЗДАЧИ</h2>
+            
+            <div class="tabs">
+                <div class="tab active">Все</div>
+                <div class="tab">Steam</div>
+                <div class="tab">Epic Games</div>
+                <div class="tab">GOG</div>
+                <div class="tab">Другие</div>
+            </div>
+            
+            <div class="cards-grid">
+                <!-- Раздача 1 -->
+                <div class="card giveaway-card">
+                    <div class="card-badge">Бесплатно</div>
+                    <div class="card-image">
+                        <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co4a7a.png" alt="Cyberpunk 2077">
+                    </div>
+                    <div class="giveaway-timer">
+                        <i class="fas fa-clock"></i>
+                        <span>2д 15ч 32м</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-platforms">
+                            <span class="platform-tag">Steam</span>
+                            <span class="platform-tag">GOG</span>
+                        </div>
+                        <h3 class="card-title">Cyberpunk 2077</h3>
+                        <p class="card-description">Исследуйте Найт-Сити - огромный мегаполис, где власть, роскошь и модификации тела ценятся выше всего.</p>
+                        <div class="card-meta">
+                            <span><i class="fas fa-calendar"></i> До 15.08.2024</span>
+                            <span><i class="fas fa-download"></i> 2.4K</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="btn-card btn-card-primary">Получить ключ</a>
+                            <a href="#" class="btn-card btn-card-secondary">Подробнее</a>
+
+</div>
+                    </div>
+                </div>
+                
+                <!-- Раздача 2 -->
+                <div class="card giveaway-card">
+                    <div class="card-badge">Ограниченная</div>
+                    <div class="card-image">
+                        <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co5xwa.png" alt="The Witcher 3">
+                    </div>
+                    <div class="giveaway-timer">
+                        <i class="fas fa-clock"></i>
+                        <span>1д 8ч 17м</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-platforms">
+                            <span class="platform-tag">GOG</span>
+                        </div>
+                        <h3 class="card-title">The Witcher 3: Wild Hunt</h3>
+                        <p class="card-description">Отмеченная наградами RPG о профессиональном охотнике на чудовищ Геральте из Ривии.</p>
+                        <div class="card-meta">
+                            <span><i class="fas fa-calendar"></i> До 12.08.2024</span>
+                            <span><i class="fas fa-download"></i> 3.1K</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="btn-card btn-card-primary">Получить ключ</a>
+                            <a href="#" class="btn-card btn-card-secondary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Раздача 3 -->
+                <div class="card giveaway-card">
+                    <div class="card-badge">Бесплатно</div>
+                    <div class="card-image">
+                        <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co3i62.png" alt="Red Dead Redemption 2">
+                    </div>
+                    <div class="giveaway-timer">
+                        <i class="fas fa-clock"></i>
+                        <span>5д 3ч 45м</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-platforms">
+                            <span class="platform-tag">Epic Games</span>
+                        </div>
+                        <h3 class="card-title">Red Dead Redemption 2</h3>
+                        <p class="card-description">Легенда Дикого Запада Артур Морган и банда Ван дер Линде вынуждены пуститься в бега.</p>
+                        <div class="card-meta">
+                            <span><i class="fas fa-calendar"></i> До 20.08.2024</span>
+                            <span><i class="fas fa-download"></i> 5.7K</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="btn-card btn-card-primary">Получить ключ</a>
+                            <a href="#" class="btn-card btn-card-secondary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Игровые новости -->
+        <section>
+            <h2 class="section-title">ПОСЛЕДНИЕ НОВОСТИ</h2>
+            
+            <div class="cards-grid">
+                <!-- Новость 1 -->
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/header.jpg" alt="Starfield">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-platforms">
+                            <span class="platform-tag">Xbox</span>
+                            <span class="platform-tag">PC</span>
+                        </div>
+                        <h3 class="card-title">Starfield получит крупное обновление в сентябре</h3>
+                        <p class="card-description">Bethesda анонсировала масштабное обновление Shattered Space, которое добавит новые планеты и сюжетную линию.</p>
+
+<div class="card-meta">
+                            <span><i class="fas fa-clock"></i> 2 часа назад</span>
+                            <span><i class="fas fa-comment"></i> 243</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="btn-card btn-card-primary">Читать</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Новость 2 -->
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg" alt="Elden Ring">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-platforms">
+                            <span class="platform-tag">PS5</span>
+                            <span class="platform-tag">Xbox</span>
+                            <span class="platform-tag">PC</span>
+                        </div>
+                        <h3 class="card-title">DLC к Elden Ring стало самым успешным в истории</h3>
+                        <p class="card-description">Shadow of the Erdtree побил рекорды по продажам дополнений, разойдясь тиражом 5 млн копий за первую неделю.</p>
+                        <div class="card-meta">
+                            <span><i class="fas fa-clock"></i> 5 часов назад</span>
+                            <span><i class="fas fa-comment"></i> 187</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="btn-card btn-card-primary">Читать</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Новость 3 -->
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/header.jpg" alt="Baldur's Gate 3">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-platforms">
+                            <span class="platform-tag">PS5</span>
+                            <span class="platform-tag">PC</span>
+                        </div>
+                        <h3 class="card-title">Baldur's Gate 3 получит редактор модов в 2025 году</h3>
+                        <p class="card-description">Larian Studios объявила о планах по выпуску официального инструмента для создания модификаций.</p>
+                        <div class="card-meta">
+                            <span><i class="fas fa-clock"></i> 1 день назад</span>
+                            <span><i class="fas fa-comment"></i> 324</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="btn-card btn-card-primary">Читать</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Игровой форум -->
+        <section class="forum-section">
+            <h2 class="section-title">ПОПУЛЯРНЫЕ ОБСУЖДЕНИЯ</h2>
+            
+            <div class="forum-topics">
+                <!-- Тема 1 -->
+                <div class="forum-topic">
+                    <div class="topic-icon">
+                        <i class="fas fa-question"></i>
+                    </div>
+                    <div class="topic-content">
+                        <h3 class="topic-title">Как победить финального босса в Sekiro?</h3>
+                        <div class="topic-meta">
+                            <div class="topic-stats">
+                                <i class="fas fa-comment"></i>
+                                <span>87 ответов</span>
+                            </div>
+                            <div class="topic-stats">
+                                <i class="fas fa-eye"></i>
+                                <span>1.2K просмотров</span>
+                            </div>
+
+<div class="topic-stats">
+                                <i class="fas fa-user"></i>
+                                <span>ShadowHunter</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Тема 2 -->
+                <div class="forum-topic">
+                    <div class="topic-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="topic-content">
+                        <h3 class="topic-title">Лучшие игры 2024 года - ваш выбор</h3>
+                        <div class="topic-meta">
+                            <div class="topic-stats">
+                                <i class="fas fa-comment"></i>
+                                <span>214 ответов</span>
+                            </div>
+                            <div class="topic-stats">
+                                <i class="fas fa-eye"></i>
+                                <span>3.4K просмотров</span>
+                            </div>
+                            <div class="topic-stats">
+                                <i class="fas fa-user"></i>
+                                <span>GameMaster</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Тема 3 -->
+                <div class="forum-topic">
+                    <div class="topic-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="topic-content">
+                        <h3 class="topic-title">Сбор команды для прохождения рейдов в Destiny 2</h3>
+                        <div class="topic-meta">
+                            <div class="topic-stats">
+                                <i class="fas fa-comment"></i>
+                                <span>42 ответа</span>
+                            </div>
+                            <div class="topic-stats">
+                                <i class="fas fa-eye"></i>
+                                <span>876 просмотров</span>
+                            </div>
+                            <div class="topic-stats">
+                                <i class="fas fa-user"></i>
+                                <span>GuardianPrime</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Подвал сайта -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>GameHub</h3>
+                <p>Ваш путеводитель в мире видеоигр. Новости, обзоры, раздачи и сообщество геймеров в одном месте.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitch"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Разделы</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-newspaper"></i> Новости</a></li>
+                    <li><a href="#"><i class="fas fa-gift"></i> Раздачи</a></li>
+                    <li><a href="#"><i class="fas fa-star"></i> Обзоры</a></li>
+                    <li><a href="#"><i class="fas fa-comments"></i> Форум</a></li>
+                    <li><a href="#"><i class="fas fa-shopping-cart"></i> Магазин</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Платформы</h3>
+                <ul>
+                    <li><a href="#"><i class="fab fa-steam"></i> Steam</a></li>
+
+<li><a href="#"><i class="fas fa-ghost"></i> Epic Games</a></li>
+                    <li><a href="#"><i class="fab fa-xbox"></i> Xbox</a></li>
+                    <li><a href="#"><i class="fab fa-playstation"></i> PlayStation</a></li>
+                    <li><a href="#"><i class="fab fa-gog"></i> GOG</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Поддержка</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                    <li><a href="#"><i class="fas fa-book"></i> Руководства</a></li>
+                    <li><a href="#"><i class="fas fa-headset"></i> Техподдержка</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> Контакты</a></li>
+                    <li><a href="#"><i class="fas fa-shield-alt"></i> Политика конфиденциальности</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2024 GameHub. Все права защищены. Все торговые марки являются собственностью их владельцев.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Инициализация таймера раздач
+        function updateTimers() {
+            document.querySelectorAll('.giveaway-timer').forEach(timer => {
+                const days = Math.floor(Math.random() * 5) + 1;
+                const hours = Math.floor(Math.random() * 24);
+                const minutes = Math.floor(Math.random() * 60);
+                timer.innerHTML = <i class="fas fa-clock"></i> ${days}д ${hours}ч ${minutes}м;
+            });
+        }
+
+        // Анимация карточек при скролле
+        function animateOnScroll() {
+            const cards = document.querySelectorAll('.card, .forum-topic');
+            
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if(cardTop < windowHeight * 0.9) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', () => {
+            // Установка случайных таймеров
+            updateTimers();
+            
+            // Анимация при загрузке
+            document.querySelectorAll('.card, .forum-topic').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(50px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            });
+            
+            setTimeout(() => {
+                animateOnScroll();
+            }, 500);
+            
+            // Обработчики событий
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Анимация при скролле
+            window.addEventListener('scroll', animateOnScroll);
+            
+            // Кнопки авторизации
+            document.querySelector('.btn-login').addEventListener('click', () => {
+                alert('Форма входа скоро будет доступна!');
+            });
+            
+            document.querySelector('.btn-register').addEventListener('click', () => {
+                alert('Форма регистрации скоро будет доступна!');
+            });
+        });
+    </script>
+</body>
+</html>
